@@ -11,7 +11,8 @@
 window.SVApi = (() => {
   const metaApi = document.querySelector('meta[name="sv-api-base"]')?.content?.trim();
   const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
-  const API_BASE = window.SV_API_BASE || metaApi || (isLocalHost ? 'http://127.0.0.1:5000/api' : '/api');
+  const PROD_API_BASE = 'https://codealpha-socialverse-backend.onrender.com/api';
+  const API_BASE = window.SV_API_BASE || metaApi || (isLocalHost ? 'http://127.0.0.1:5000/api' : PROD_API_BASE);
 
   const TOKEN_KEY = 'socialverse_session_token_v1';
   const CACHE_KEY = 'socialverse_user_cache_v1';
