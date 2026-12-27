@@ -3,9 +3,12 @@
 const config = require('./config/env');
 const app = require('./app');
 
-app.listen(config.port, '127.0.0.1', () => {
-  console.log(`SocialVerse backend running at http://127.0.0.1:${config.port}`);
-  console.log(`Health check: http://127.0.0.1:${config.port}/api/health`);
+const PORT = Number(process.env.PORT) || 5000;
+const HOST = config.isProd ? '0.0.0.0' : '127.0.0.1';
+
+app.listen(PORT, HOST, () => {
+  console.log(`SocialVerse backend running at http://${HOST}:${PORT}`);
+  console.log(`Health check: http://${HOST}:${PORT}/api/health`);
   console.log(
     config.dataProvider === 'supabase'
       ? 'Data provider: supabase (PostgreSQL + Auth + Storage with RLS enforced)'
