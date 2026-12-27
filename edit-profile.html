@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Profile — SocialVerse</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="sv-app">
+    <div id="sv-shell-mount"></div>
+    <main class="sv-main">
+      <div id="sv-mobile-header-mount"></div>
+      <div class="sv-content-wrap narrow">
+        <div class="sv-page-header">
+          <div>
+            <h1 class="sv-page-title">Edit Profile</h1>
+            <p class="sv-page-subtitle">Update your display name, bio, handle, and avatar photo.</p>
+          </div>
+          <a href="profile.html" class="sv-btn sv-btn-secondary sv-btn-sm">Back to Profile</a>
+        </div>
+
+        <div class="sv-card">
+          <form id="edit-profile-form" class="flex-col gap-4">
+            <div class="flex items-center gap-4" style="padding-bottom:14px;border-bottom:1px solid var(--border-subtle);flex-wrap:wrap;">
+              <img id="edit-avatar-preview" class="sv-avatar sv-avatar-xl" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%235b21b6'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='64' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Plus Jakarta Sans,Inter,Segoe UI,Arial,sans-serif' font-size='48' font-weight='800' letter-spacing='-1' fill='%23ffffff'%3EHR%3C/text%3E%3C/svg%3E" alt="Profile avatar preview" />
+              <div>
+                <h2 style="font-size:1rem;margin-bottom:4px;">Profile Photo</h2>
+                <p class="text-muted" style="font-size:0.82rem;margin-bottom:10px;">JPG, PNG or WebP • Max 5 MB</p>
+                <input type="file" id="edit-avatar-file" accept="image/*" hidden />
+                <div class="flex gap-2" style="flex-wrap:wrap;">
+                  <label for="edit-avatar-file" class="sv-btn sv-btn-secondary sv-btn-sm" style="cursor:pointer;">Upload Photo</label>
+                  <button type="button" id="reset-avatar-btn" class="sv-btn sv-btn-ghost sv-btn-sm">Use HR Initials</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sv-field">
+              <label class="sv-label" for="edit-name">Display name</label>
+              <input id="edit-name" class="sv-input" type="text" maxlength="60" required />
+            </div>
+
+            <div class="sv-field">
+              <label class="sv-label" for="edit-handle">Username</label>
+              <input id="edit-handle" class="sv-input" type="text" maxlength="32" required />
+            </div>
+
+            <div class="sv-field">
+              <label class="sv-label" for="edit-bio">Bio</label>
+              <textarea id="edit-bio" class="sv-textarea" maxlength="220"></textarea>
+            </div>
+
+            <div class="sv-field">
+              <label class="sv-label" for="edit-location">Location</label>
+              <input id="edit-location" class="sv-input" type="text" maxlength="60" />
+            </div>
+
+            <div class="sv-field">
+              <label class="sv-label" for="edit-website">Website</label>
+              <input id="edit-website" class="sv-input" type="text" maxlength="100" />
+            </div>
+
+            <div class="flex gap-3" style="padding-top:8px;">
+              <button type="submit" class="sv-btn sv-btn-primary">Save Profile</button>
+              <a href="profile.html" class="sv-btn sv-btn-ghost">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <div id="sv-bottom-nav-mount"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/edit-profile.js"></script>
+</body>
+</html>

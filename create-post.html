@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Post — SocialVerse</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="sv-app">
+    <div id="sv-shell-mount"></div>
+    <main class="sv-main">
+      <div id="sv-mobile-header-mount"></div>
+      <div class="sv-content-wrap wide">
+        <div class="sv-page-header">
+          <div>
+            <h1 class="sv-page-title" id="create-heading">Create a New Post</h1>
+            <p class="sv-page-subtitle">Drag and drop a photo, add a caption &amp; hashtags, and share it with your followers.</p>
+          </div>
+        </div>
+
+        <div class="sv-create-grid">
+          <div class="sv-card">
+            <form id="create-post-form" class="flex-col gap-4">
+              <div>
+                <label class="sv-label" for="post-file-input" style="display:block;margin-bottom:8px;">Photo Upload</label>
+                <input type="file" id="post-file-input" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+                <div class="sv-dropzone" id="dropzone">
+                  <div class="sv-empty-icon" style="margin-bottom:12px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <h3 style="font-size:1.05rem;margin-bottom:4px;">Drop your photo here, or click to browse</h3>
+                  <p class="text-muted" style="font-size:0.84rem;">JPG, PNG, WebP or GIF • Max 5 MB</p>
+                </div>
+                <div id="image-preview-wrap" style="display:none;"></div>
+                <span class="sv-field-error" id="upload-error" style="display:block;margin-top:6px;"></span>
+              </div>
+
+              <div class="sv-field">
+                <label class="sv-label" for="post-caption">Caption</label>
+                <textarea id="post-caption" class="sv-textarea" placeholder="Tell the story behind this shot..." maxlength="500" required></textarea>
+              </div>
+
+              <div class="sv-field">
+                <label class="sv-label" for="post-hashtags">Hashtags</label>
+                <input id="post-hashtags" class="sv-input" type="text" placeholder="#photography #minimalism #travel" />
+              </div>
+
+              <div class="sv-field">
+                <label class="sv-label" for="post-category">Category</label>
+                <select id="post-category" class="sv-select">
+                  <option value="Technology">Technology</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Food">Food</option>
+                  <option value="Nature">Nature</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Lifestyle" selected>Lifestyle</option>
+                </select>
+              </div>
+
+              <div class="flex gap-3" style="flex-wrap:wrap;padding-top:6px;">
+                <button type="submit" class="sv-btn sv-btn-primary sv-btn-lg" id="publish-btn">Publish Post</button>
+                <button type="button" class="sv-btn sv-btn-danger sv-btn-lg" id="delete-post-btn" style="display:none;">Delete Post</button>
+                <a href="home.html" class="sv-btn sv-btn-ghost sv-btn-lg">Cancel</a>
+              </div>
+            </form>
+          </div>
+
+          <div class="sv-card">
+            <h2 style="font-size:1.1rem;margin-bottom:6px;">Your Published Posts</h2>
+            <p class="text-muted" style="font-size:0.84rem;margin-bottom:14px;">Edit captions or delete any of your posts anytime.</p>
+            <div id="my-posts-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="sv-bottom-nav-mount"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/create-post.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Feed — SocialVerse</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="sv-app">
+    <div id="sv-shell-mount"></div>
+    <main class="sv-main">
+      <div id="sv-mobile-header-mount"></div>
+      <div class="sv-content-wrap">
+        <div class="sv-feed-layout">
+          <section aria-label="News feed">
+            <!-- Stories Row -->
+            <div class="sv-card sv-stories-card">
+              <div class="sv-stories-row" id="stories-row"></div>
+            </div>
+
+            <!-- Smart Feed Controls -->
+            <div class="sv-smart-feed">
+              <div class="flex items-center justify-between gap-3" style="flex-wrap:wrap;">
+                <div class="sv-feed-tabs" role="tablist" aria-label="Smart Feed filter">
+                  <button type="button" class="sv-feed-tab active" data-feed-tab="for-you" role="tab">For You</button>
+                  <button type="button" class="sv-feed-tab" data-feed-tab="following" role="tab">Following</button>
+                  <button type="button" class="sv-feed-tab" data-feed-tab="interests" role="tab">Interests</button>
+                </div>
+                <span class="sv-badge sv-badge-neutral">Smart Feed</span>
+              </div>
+              <div class="sv-chips" id="interest-chips"></div>
+            </div>
+
+            <!-- Posts Feed -->
+            <div class="sv-feed-list" id="feed-list"></div>
+          </section>
+
+          <!-- Right Rail (Desktop) -->
+          <aside class="sv-right-rail" aria-label="Suggested creators">
+            <div class="sv-card">
+              <div class="flex items-center justify-between" style="margin-bottom:12px;">
+                <h2 style="font-size:1rem;">Suggested Creators</h2>
+                <a href="search.html" class="text-accent" style="font-size:0.82rem;font-weight:600;">See all</a>
+              </div>
+              <div id="suggested-users"></div>
+            </div>
+
+            <div class="sv-card">
+              <h2 style="font-size:0.96rem;margin-bottom:10px;">Explore Tags</h2>
+              <div class="flex gap-2" style="flex-wrap:wrap;" id="trending-tags"></div>
+            </div>
+
+            <p class="text-muted" style="font-size:0.78rem;padding:0 6px;line-height:1.5;">
+              SocialVerse • Private profiles by default.
+              <a href="settings.html#attribution" class="text-accent">Image Credits</a>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div id="sv-bottom-nav-mount"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/feed.js"></script>
+</body>
+</html>

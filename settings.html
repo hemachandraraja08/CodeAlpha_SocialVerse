@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — SocialVerse</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="sv-app">
+    <div id="sv-shell-mount"></div>
+    <main class="sv-main">
+      <div id="sv-mobile-header-mount"></div>
+      <div class="sv-content-wrap narrow">
+        <div class="sv-page-header">
+          <div>
+            <h1 class="sv-page-title">Settings</h1>
+            <p class="sv-page-subtitle">Manage appearance, Smart Feed interests, privacy preferences, and demo data.</p>
+          </div>
+        </div>
+
+        <!-- Appearance -->
+        <section class="sv-card sv-settings-group">
+          <h2 style="font-size:1.1rem;">Appearance</h2>
+          <p class="text-secondary" style="font-size:0.88rem;">Choose your preferred theme across all SocialVerse pages.</p>
+          <div class="sv-theme-options">
+            <button type="button" class="sv-theme-option" data-set-theme="dark">
+              <span class="sv-theme-swatch" style="background:linear-gradient(135deg,#09090b 55%,#7c3aed);"></span>
+              <div>
+                <div>Dark Obsidian</div>
+                <div class="text-muted" style="font-size:0.78rem;font-weight:400;">Black &amp; violet glow</div>
+              </div>
+            </button>
+            <button type="button" class="sv-theme-option" data-set-theme="light">
+              <span class="sv-theme-swatch" style="background:linear-gradient(135deg,#ffffff 55%,#7c3aed);"></span>
+              <div>
+                <div>Light Studio</div>
+                <div class="text-muted" style="font-size:0.78rem;font-weight:400;">Crisp white &amp; violet</div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Smart Feed Interests -->
+        <section class="sv-card sv-settings-group">
+          <h2 style="font-size:1.1rem;">Smart Feed Interests</h2>
+          <p class="text-secondary" style="font-size:0.88rem;">Select categories to prioritize in your For You and Interests feed tabs.</p>
+          <div class="flex gap-2" style="flex-wrap:wrap;" id="settings-interests"></div>
+        </section>
+
+        <!-- Account & Privacy -->
+        <section class="sv-card sv-settings-group">
+          <h2 style="font-size:1.1rem;">Privacy</h2>
+          <div class="sv-setting-row">
+            <div>
+              <div style="font-weight:600;">Private Account</div>
+              <div class="text-muted" style="font-size:0.82rem;">Require approval before new followers can view your posts and stories.</div>
+            </div>
+            <label class="sv-switch">
+              <input type="checkbox" data-pref-toggle="privateAccount" />
+              <span class="sv-switch-track"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Account Session -->
+        <section class="sv-card sv-settings-group">
+          <h2 style="font-size:1.1rem;">Account Session</h2>
+          <p class="text-secondary" style="font-size:0.88rem;">Your account is protected with private-by-default settings. Sign out anytime to end this session.</p>
+          <div class="flex gap-3" style="flex-wrap:wrap;">
+            <button type="button" class="sv-btn sv-btn-danger" id="signout-demo-btn">Sign Out</button>
+          </div>
+        </section>
+
+        <!-- Image Attribution -->
+        <section class="sv-card sv-settings-group" id="attribution">
+          <h2 style="font-size:1.1rem;">Image Sources &amp; Attribution</h2>
+          <p class="text-secondary" style="font-size:0.86rem;">
+            All authentic photographs are locally stored from Unsplash under the free Unsplash License.
+          </p>
+          <div class="sv-attribution-list" id="attribution-list"></div>
+        </section>
+      </div>
+    </main>
+    <div id="sv-bottom-nav-mount"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/settings.js"></script>
+</body>
+</html>

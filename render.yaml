@@ -1,0 +1,36 @@
+# SocialVerse — Render Backend Web Service Configuration
+# Set secret environment variables directly in the Render Dashboard.
+# NEVER commit actual secret values to Git.
+
+services:
+  - type: web
+    name: socialverse-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: DATA_PROVIDER
+        value: supabase
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "5"
+      - key: SUPABASE_STORAGE_BUCKET
+        value: socialverse-media
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

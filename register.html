@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SocialVerse</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-visual">
+      <img class="bg" src="assets/images/posts/travel-mountain-lake.jpg" alt="Alpine mountain lake at sunrise" />
+      <div class="auth-visual-content">
+        <a href="index.html" class="sv-brand" style="color:#fff;margin:0;padding:0;">
+          <span class="sv-brand-mark" data-logo-mark></span>
+          <span>SocialVerse</span>
+        </a>
+      </div>
+      <div class="auth-visual-content">
+        <h2>Start sharing moments that matter.</h2>
+        <p>Join a privacy-first community built for photography, stories, and meaningful conversations in English &amp; Telugu.</p>
+      </div>
+      <div class="auth-visual-content" style="font-size:0.82rem;opacity:0.75;">
+        New accounts default to private profiles
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card sv-animate-in">
+        <div class="flex items-center justify-between" style="margin-bottom:22px;">
+          <a href="index.html" class="sv-brand" style="margin:0;padding:0;">
+            <span class="sv-brand-mark" data-logo-mark></span>
+            <span>Social<span class="text-gradient">Verse</span></span>
+          </a>
+          <button type="button" class="sv-icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+        </div>
+
+        <div class="auth-header">
+          <h1>Create account</h1>
+          <p class="text-secondary">Join SocialVerse with your email address.</p>
+        </div>
+
+        <div id="auth-status-msg" class="auth-demo-note" style="display:none;border-color:rgba(239,68,68,0.4);"></div>
+
+        <form id="register-form" class="auth-form" novalidate autocomplete="off">
+          <div class="sv-field">
+            <label class="sv-label" for="reg-name">Full name</label>
+            <input class="sv-input" id="reg-name" type="text" placeholder="Enter your full name" autocomplete="name" required />
+            <span class="sv-field-error" id="reg-name-err"></span>
+          </div>
+
+          <div class="sv-field">
+            <label class="sv-label" for="reg-handle">Username</label>
+            <input class="sv-input" id="reg-handle" type="text" placeholder="Choose a username" autocomplete="username" required />
+            <span class="sv-field-error" id="reg-handle-err"></span>
+          </div>
+
+          <div class="sv-field">
+            <label class="sv-label" for="reg-email">Email address</label>
+            <input class="sv-input" id="reg-email" type="email" placeholder="Enter your email address" autocomplete="email" required />
+            <span class="sv-field-error" id="reg-email-err"></span>
+          </div>
+
+          <div class="sv-field">
+            <label class="sv-label" for="reg-password">Password</label>
+            <div class="sv-input-wrap">
+              <input class="sv-input has-action" id="reg-password" type="password" placeholder="Create a password" autocomplete="new-password" required />
+              <button type="button" class="sv-input-action" data-toggle-password="reg-password" aria-label="Show password"></button>
+            </div>
+            <span class="sv-field-error" id="reg-password-err"></span>
+          </div>
+
+          <div class="sv-field">
+            <label class="sv-label" for="reg-confirm">Confirm password</label>
+            <div class="sv-input-wrap">
+              <input class="sv-input has-action" id="reg-confirm" type="password" placeholder="Confirm your password" autocomplete="new-password" required />
+              <button type="button" class="sv-input-action" data-toggle-password="reg-confirm" aria-label="Show password"></button>
+            </div>
+            <span class="sv-field-error" id="reg-confirm-err"></span>
+          </div>
+
+          <button type="submit" class="sv-btn sv-btn-primary sv-btn-lg" style="width:100%;margin-top:6px;">Create Account</button>
+        </form>
+
+        <p class="text-secondary" style="text-align:center;margin-top:20px;font-size:0.9rem;">
+          Already have an account? <a href="login.html" class="text-accent" style="font-weight:600;">Log in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

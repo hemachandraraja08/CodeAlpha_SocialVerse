@@ -1,0 +1,48 @@
+# SocialVerse — Netlify Static Frontend Configuration
+# NOTE: Set your deployed Render backend URL inside a <meta name="sv-api-base"> tag
+#       (or window.SV_API_BASE) on production pages before deploying.
+
+[build]
+  publish = "."
+  command = "echo No frontend build step required"
+
+# Explicitly block backend, database, and dotfiles from being served on Netlify
+[[redirects]]
+  from = "/backend/*"
+  to = "/index.html"
+  status = 403
+  force = true
+
+[[redirects]]
+  from = "/database/*"
+  to = "/index.html"
+  status = 403
+  force = true
+
+[[redirects]]
+  from = "/.env*"
+  to = "/index.html"
+  status = 403
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

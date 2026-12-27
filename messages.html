@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages — SocialVerse</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="sv-app">
+    <div id="sv-shell-mount"></div>
+    <main class="sv-main">
+      <div id="sv-mobile-header-mount"></div>
+      <div class="sv-messages-shell" id="messages-shell">
+        <!-- Conversations Pane -->
+        <section class="sv-conv-pane" aria-label="Conversations">
+          <div class="sv-conv-header">
+            <div class="flex items-center justify-between">
+              <h1 style="font-size:1.3rem;">Messages</h1>
+            </div>
+            <div class="sv-input-wrap">
+              <span class="sv-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </span>
+              <input id="conv-search" class="sv-input has-icon" type="search" placeholder="Search conversations..." />
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="sv-chip active" id="tab-inbox">Inbox</button>
+              <button type="button" class="sv-chip" id="tab-requests">Requests</button>
+            </div>
+          </div>
+          <div class="sv-conv-list" id="conv-list"></div>
+        </section>
+
+        <!-- Active Chat Pane -->
+        <section class="sv-chat-pane" aria-label="Active chat">
+          <div class="sv-chat-header" id="chat-header"></div>
+          <div class="sv-chat-demo-banner" id="chat-banner" style="background:var(--bg-elevated);color:var(--text-muted);">
+            Private messages are accessible only to authorized conversation participants.
+          </div>
+          <div class="sv-chat-body" id="chat-body"></div>
+          <div class="sv-chat-composer-wrap">
+            <div id="attach-preview-wrap"></div>
+            <form class="sv-chat-composer" id="chat-composer">
+              <input type="file" id="msg-image-input" accept="image/*" hidden />
+              <label for="msg-image-input" class="sv-icon-btn" title="Attach image preview" aria-label="Attach image" style="cursor:pointer;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </label>
+              <input id="msg-input" class="sv-input" type="text" placeholder="Write a message..." autocomplete="off" />
+              <button type="submit" class="sv-btn sv-btn-primary sv-btn-sm" aria-label="Send message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span>Send</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="sv-bottom-nav-mount"></div>
+  </div>
+
+  <script src="js/data.js?v=4"></script>
+  <script src="js/api.js?v=4"></script>
+  <script src="js/icons.js?v=4"></script>
+  <script src="js/ui.js?v=4"></script>
+  <script src="js/pages/messages.js?v=4"></script>
+</body>
+</html>

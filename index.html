@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialVerse — Share Stories, Discover Culture</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="landing-body">
+  <div class="landing-glow landing-glow-1" aria-hidden="true"></div>
+  <div class="landing-glow landing-glow-2" aria-hidden="true"></div>
+
+  <header class="landing-nav">
+    <div class="landing-nav-inner">
+      <a href="index.html" class="sv-brand" style="margin:0;padding:0;">
+        <span class="sv-brand-mark" data-logo-mark></span>
+        <span>Social<span class="text-gradient">Verse</span></span>
+      </a>
+      <nav class="landing-nav-links" aria-label="Landing navigation">
+        <a href="#features">Features</a>
+        <a href="explore.html">Explore</a>
+        <a href="home.html">Live Feed</a>
+        <a href="messages.html">Messaging</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" class="sv-icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+        <a href="login.html" class="sv-btn sv-btn-ghost sv-btn-sm">Log in</a>
+        <a href="register.html" class="sv-btn sv-btn-primary sv-btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <div class="sv-animate-in">
+        <span class="sv-badge">Privacy-First Social Network</span>
+        <h1>A calmer, sharper <span class="text-gradient">social universe</span> built for creators.</h1>
+        <p class="lead">
+          Share authentic photography, explore curated interests with Smart Feed, and connect through consent-based private messaging in English &amp; Telugu.
+        </p>
+        <div class="landing-cta-row">
+          <a href="register.html" class="sv-btn sv-btn-primary sv-btn-lg">Create Account</a>
+          <a href="login.html" class="sv-btn sv-btn-secondary sv-btn-lg">Sign In</a>
+        </div>
+        <div class="landing-stats">
+          <div>
+            <div class="landing-stat-val">13</div>
+            <div class="landing-stat-lbl">Connected Pages</div>
+          </div>
+          <div>
+            <div class="landing-stat-val">22+</div>
+            <div class="landing-stat-lbl">Authentic Photos</div>
+          </div>
+          <div>
+            <div class="landing-stat-val">Smart Feed</div>
+            <div class="landing-stat-lbl">Interest Filtering</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="landing-mosaic sv-animate-in" style="animation-delay:120ms;">
+        <div class="landing-mosaic-col">
+          <a href="explore.html?category=Travel" class="landing-mosaic-card">
+            <img src="assets/images/posts/hyd-charminar-night.jpg" alt="Charminar night lights, Hyderabad" />
+            <div class="landing-mosaic-overlay">
+              <img src="assets/images/avatars/avatar-5.jpg" alt="Akhil Varma" />
+              <span>@akhil_clicks</span>
+            </div>
+          </a>
+          <a href="explore.html?category=Food" class="landing-mosaic-card">
+            <img src="assets/images/posts/food-hyd-biryani.jpg" alt="Hyderabadi Dum Biryani" />
+            <div class="landing-mosaic-overlay">
+              <img src="assets/images/avatars/avatar-3.jpg" alt="Ravi Teja" />
+              <span>@raviteja_foodie</span>
+            </div>
+          </a>
+        </div>
+        <div class="landing-mosaic-col offset">
+          <a href="explore.html?category=Technology" class="landing-mosaic-card">
+            <img src="assets/images/posts/college-hackathon.jpg" alt="College hackathon team" />
+            <div class="landing-mosaic-overlay">
+              <img src="assets/images/avatars/avatar-1.jpg" alt="Sai Kiran" />
+              <span>@saikiran_dev</span>
+            </div>
+          </a>
+          <a href="explore.html?category=Travel" class="landing-mosaic-card">
+            <img src="assets/images/posts/araku-misty-hills.jpg" alt="Misty hills in Araku Valley" />
+            <div class="landing-mosaic-overlay">
+              <img src="assets/images/avatars/avatar-4.jpg" alt="Sravani Reddy" />
+              <span>@sravani_travels</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="landing-section">
+      <div class="landing-section-head">
+        <span class="sv-badge">Core Experience</span>
+        <h2>Everything you expect from a modern social network</h2>
+        <p>Multi-page architecture with reusable modules, local demo persistence, and zero cluttered dashboards.</p>
+      </div>
+      <div class="landing-features-grid" id="landing-features">
+        <article class="landing-feature-card">
+          <div class="landing-feature-icon" data-icon="sparkles"></div>
+          <h3>Smart Feed Filtering</h3>
+          <p>Switch effortlessly between For You, Following, and your chosen categories like Technology, Travel, Food, Nature, Sports, and Lifestyle.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-icon" data-icon="image"></div>
+          <h3>Stories &amp; Photo Posts</h3>
+          <p>Full-screen story viewer with progress bars, double-click to like heart animations, comments, sharing, and one-tap bookmarking.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-icon" data-icon="message"></div>
+          <h3>Simulated Direct Messaging</h3>
+          <p>Dedicated full-page inbox with conversation search, chat bubbles, image attachment previews, message requests, block, and report controls.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-icon" data-icon="compass"></div>
+          <h3>Explore &amp; Live Search</h3>
+          <p>Discover responsive photography grids and search creators, captions, and hashtags instantly with category chips.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-icon" data-icon="upload"></div>
+          <h3>Create &amp; Manage Posts</h3>
+          <p>Drag-and-drop photo uploader with file type and size validation, live preview, hashtags, editing, and deletion.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-icon" data-icon="moon"></div>
+          <h3>Light &amp; Dark Themes</h3>
+          <p>Thoughtfully tuned obsidian and crisp daylight palettes saved persistently across all 13 pages.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="landing-cta-banner">
+        <h2 style="font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:12px;">Ready to join SocialVerse?</h2>
+        <p class="text-secondary" style="max-width:520px;margin:0 auto 24px;">
+          Create a private-by-default account with email verification to share posts, explore curated photography, and connect safely.
+        </p>
+        <div class="landing-cta-row" style="justify-content:center;">
+          <a href="register.html" class="sv-btn sv-btn-primary sv-btn-lg">Create Account</a>
+          <a href="login.html" class="sv-btn sv-btn-secondary sv-btn-lg">Sign In</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-footer-inner">
+      <div><strong>SocialVerse</strong> — Modern multi-page social networking platform.</div>
+      <div class="flex gap-4">
+        <a href="explore.html">Explore</a>
+        <a href="settings.html">Image Credits</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.SVUI.initTheme();
+      window.SVUI.mountLoader();
+      document.querySelectorAll('[data-logo-mark]').forEach(el => { el.innerHTML = window.SVIcons.logoMark(); });
+      document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = window.SVIcons.icon(el.dataset.icon); });
+    });
+  </script>
+</body>
+</html>
