@@ -321,19 +321,30 @@ window.SVApi = (() => {
     if (body && !isFormData) headers['Content-Type'] = 'application/json';
 
     const promise = (async () => {
-      const res = await fetch(`${API_BASE}${path}`, {
-        method,
-        headers,
-        credentials: 'include',
-        body: isFormData ? body : body ? JSON.stringify(body) : undefined
-      });
+      let res;
+      try {
+        res = await fetch(`${API_BASE}${path}`, {
+          method,
+          headers,
+          credentials: 'include',
+          body: isFormData ? body : body ? JSON.stringify(body) : undefined
+        });
+      } catch (_networkErr) {
+        const err = new Error('The server is waking up or temporarily unavailable. Please wait a moment and try again.');
+        err.status = 503;
+        err.code = 'SERVER_UNAVAILABLE';
+        throw err;
+      }
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const msg = data?.error?.message || `Request failed (${res.status})`;
+        const isGatewayDown = res.status === 502 || res.status === 503 || res.status === 504;
+        const msg = isGatewayDown
+          ? 'The server is waking up or temporarily unavailable. Please wait a moment and try again.'
+          : (data?.error?.message || `Request failed (${res.status})`);
         const err = new Error(msg);
         err.status = res.status;
-        err.code = data?.error?.code || 'API_ERROR';
+        err.code = isGatewayDown ? 'SERVER_UNAVAILABLE' : (data?.error?.code || 'API_ERROR');
         err.details = data?.error?.details || null;
         throw err;
       }

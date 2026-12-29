@@ -11,6 +11,26 @@ const apiRoutes = require('./routes');
 
 const app = express();
 
+// Trust exactly 1 reverse proxy hop (Render) so X-Forwarded-For works safely
+// with express-rate-limit without allowing client IP spoofing.
+app.set('trust proxy', 1);
+
+// Instant liveness health check for Render — zero DB queries, zero auth, zero rate-limit delay
+app.get('/api/health', (_req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    service: 'socialverse-backend',
+    environment: config.nodeEnv,
+    port: Number(process.env.PORT) || config.port,
+    uptimeSeconds: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+    database: {
+      provider: config.dataProvider,
+      supabaseConfigured: Boolean(config.supabase.url && config.supabase.anonKey)
+    }
+  });
+});
+
 // Security headers
 app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' }
@@ -22,7 +42,7 @@ app.use(cors({
     if (!origin || config.allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
-    return callback(new Error(`Origin not allowed by CORS: ${origin}`));
+    return callback(null, false);
   },
   credentials: true
 }));

@@ -20,16 +20,11 @@ const { uploadSingleImage } = require('../controllers/uploadsController');
 
 const router = express.Router();
 
-// Health check (includes live Supabase connectivity status)
-router.get('/health', async (_req, res) => {
+// Optional deep Supabase connectivity diagnostic (separate from fast /api/health)
+router.get('/health/supabase', async (_req, res) => {
   const database = await checkSupabaseHealth();
-  res.json({
-    status: 'ok',
-    service: 'socialverse-backend',
-    environment: config.nodeEnv,
-    port: config.port,
-    uptimeSeconds: Math.round(process.uptime()),
-    timestamp: new Date().toISOString(),
+  res.status(database.connected ? 200 : 503).json({
+    status: database.connected ? 'ok' : 'degraded',
     database
   });
 });
