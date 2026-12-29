@@ -6,7 +6,6 @@
 
 document.addEventListener('DOMContentLoaded', async () => {
   window.SVUI.initApp('notifications');
-  await window.SVApi.ready();
   const { esc, toast } = window.SVUI;
   const { icon } = window.SVIcons;
 
@@ -15,13 +14,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   const listMount = document.getElementById('notif-list');
   const markReadBtn = document.getElementById('mark-read-btn');
 
-  // Always fetch fresh notifications & pending follow requests from Supabase
-  try {
-    await window.SVApi.refreshNotificationsAsync();
-    followRequests = await window.SVApi.getFollowRequestsAsync();
-  } catch (err) {
-    console.warn('Notifications refresh warning:', err.message);
-  }
+  // Parallelize auth/posts hydration with fresh notifications & follow requests (no duplicates)
+  const [, notifRes, reqRes] = await Promise.allSettled([
+    window.SVApi.ready({ needs: ['posts'] }),
+    window.SVApi.refreshNotificationsAsync(),
+    window.SVApi.getFollowRequestsAsync()
+  ]);
+  if (reqRes.status === 'fulfilled') followRequests = reqRes.value || [];
+  if (notifRes.status === 'rejected') console.warn('Notifications refresh warning:', notifRes.reason?.message);
 
   function render() {
     const requestsHTML = (filter === 'all' || filter === 'follow') && followRequests.length

@@ -255,18 +255,30 @@ window.SVApi = (() => {
       return null;
     }
   }
+  function sanitizeCachedUser(u) {
+    if (!u) return null;
+    // Never store email or sensitive account data in browser sessionStorage cache
+    const { email, ...safe } = u;
+    return safe;
+  }
   function writeSessionCache() {
     if (!cache.user) return;
     try {
+      // Privacy rule: NEVER cache private messages (`conversations`) or `notifications`
+      const safeLoaded = {
+        users: Boolean(cache.loaded.users),
+        posts: Boolean(cache.loaded.posts),
+        stories: Boolean(cache.loaded.stories),
+        conversations: false,
+        notifications: false
+      };
       sessionStorage.setItem(CACHE_KEY, JSON.stringify({
         ts: Date.now(),
-        user: cache.user,
+        user: sanitizeCachedUser(cache.user),
         users: cache.users,
         posts: cache.posts,
         stories: cache.stories,
-        conversations: cache.conversations,
-        notifications: cache.notifications,
-        loaded: cache.loaded
+        loaded: safeLoaded
       }));
     } catch {}
   }
@@ -282,9 +294,15 @@ window.SVApi = (() => {
       cache.users = cached.users || [];
       cache.posts = cached.posts || [];
       cache.stories = cached.stories || [];
-      cache.conversations = cached.conversations || [];
-      cache.notifications = cached.notifications || [];
-      cache.loaded = { ...cache.loaded, ...(cached.loaded || {}) };
+      cache.conversations = [];
+      cache.notifications = [];
+      cache.loaded = {
+        users: Boolean(cached.loaded?.users),
+        posts: Boolean(cached.loaded?.posts),
+        stories: Boolean(cached.loaded?.stories),
+        conversations: false,
+        notifications: false
+      };
       cache.initialized = true;
       return true;
     }
@@ -395,31 +413,63 @@ window.SVApi = (() => {
 
   async function hydrateSession(needs) {
     cache.lastError = null;
+    preloadSessionCache();
 
-    // Fast path: restore fresh user-scoped session cache when navigating between pages
-    const cached = readSessionCache();
-    if (cached && getSessionToken()) {
-      cache.user = cached.user;
-      cache.users = cached.users || [];
-      cache.posts = cached.posts || [];
-      cache.stories = cached.stories || [];
-      cache.conversations = cached.conversations || [];
-      cache.notifications = cached.notifications || [];
-      cache.loaded = { ...cache.loaded, ...(cached.loaded || {}) };
-      cache.initialized = true;
-    }
+    const missing = (needs || []).filter(k => !cache.loaded[k]);
+    const hasToken = Boolean(getSessionToken());
 
-    // Ensure authenticated user profile is loaded
+    // Build all independent fetch jobs upfront so /auth/me runs IN PARALLEL with page data
+    const makeJob = key => {
+      if (key === 'users') return apiFetch('/users').then(r => {
+        cache.users = (r.users || []).map(normalizeUser);
+        if (cache.user && !cache.users.some(u => u.id === cache.user.id)) cache.users.unshift(cache.user);
+        cache.loaded.users = true;
+      });
+      if (key === 'posts') return apiFetch('/posts').then(r => {
+        cache.posts = (r.posts || []).map(normalizePost);
+        cache.loaded.posts = true;
+      });
+      if (key === 'stories') return apiFetch('/stories').then(r => {
+        cache.stories = (r.stories || []).map(normalizeStory);
+        cache.loaded.stories = true;
+      });
+      if (key === 'conversations') return apiFetch('/messages/conversations').then(r => {
+        cache.conversations = (r.conversations || []).map(normalizeConversation);
+        cache.loaded.conversations = true;
+      });
+      if (key === 'notifications') return apiFetch('/notifications').then(r => {
+        cache.notifications = (r.notifications || []).map(n => ({
+          id: n.id,
+          type: n.type,
+          userId: n.actor ? n.actor.id : '',
+          actor: n.actor ? normalizeUser(n.actor) : null,
+          postId: n.postId || null,
+          text: n.text,
+          time: n.createdAt ? new Date(n.createdAt).toLocaleDateString() : '',
+          read: Boolean(n.read)
+        }));
+        cache.loaded.notifications = true;
+      });
+      return Promise.resolve();
+    };
+
     if (!cache.user) {
-      if (!getSessionToken()) {
-        // Still try HttpOnly cookie once for non-login pages, otherwise fail fast
-        try {
-          const meData = await apiFetch('/auth/me');
-          cache.user = normalizeUser(meData.user);
-        } catch (err) {
-          cache.lastError = err;
+      if (hasToken && missing.length) {
+        // Parallelize /auth/me with independent page fetches when token is already present
+        const [meResult] = await Promise.allSettled([
+          apiFetch('/auth/me').then(meData => {
+            cache.user = normalizeUser(meData.user);
+          }),
+          ...missing.map(makeJob)
+        ]);
+        if (meResult.status === 'rejected') {
+          cache.lastError = meResult.reason;
+          if (meResult.reason?.status === 401) setSessionToken('');
           clearPrivateCache();
           return false;
+        }
+        if (cache.user && cache.loaded.users && !cache.users.some(u => u.id === cache.user.id)) {
+          cache.users.unshift(cache.user);
         }
       } else {
         try {
@@ -431,46 +481,10 @@ window.SVApi = (() => {
           clearPrivateCache();
           return false;
         }
+        if (missing.length) await Promise.allSettled(missing.map(makeJob));
       }
-    }
-
-    // Fetch ONLY the resources this page needs and hasn't cached yet
-    const missing = (needs || []).filter(k => !cache.loaded[k]);
-    if (missing.length) {
-      const jobs = missing.map(key => {
-        if (key === 'users') return apiFetch('/users').then(r => {
-          cache.users = (r.users || []).map(normalizeUser);
-          if (!cache.users.some(u => u.id === cache.user.id)) cache.users.unshift(cache.user);
-          cache.loaded.users = true;
-        });
-        if (key === 'posts') return apiFetch('/posts').then(r => {
-          cache.posts = (r.posts || []).map(normalizePost);
-          cache.loaded.posts = true;
-        });
-        if (key === 'stories') return apiFetch('/stories').then(r => {
-          cache.stories = (r.stories || []).map(normalizeStory);
-          cache.loaded.stories = true;
-        });
-        if (key === 'conversations') return apiFetch('/messages/conversations').then(r => {
-          cache.conversations = (r.conversations || []).map(normalizeConversation);
-          cache.loaded.conversations = true;
-        });
-        if (key === 'notifications') return apiFetch('/notifications').then(r => {
-          cache.notifications = (r.notifications || []).map(n => ({
-            id: n.id,
-            type: n.type,
-            userId: n.actor ? n.actor.id : '',
-            actor: n.actor ? normalizeUser(n.actor) : null,
-            postId: n.postId || null,
-            text: n.text,
-            time: n.createdAt ? new Date(n.createdAt).toLocaleDateString() : '',
-            read: Boolean(n.read)
-          }));
-          cache.loaded.notifications = true;
-        });
-        return Promise.resolve();
-      });
-      await Promise.allSettled(jobs);
+    } else if (missing.length) {
+      await Promise.allSettled(missing.map(makeJob));
     }
 
     cache.initialized = true;

@@ -31,6 +31,20 @@ app.use(cookieParser());
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
+// Lightweight Server-Timing header for measuring API latency without exposing secrets
+app.use('/api', (_req, res, next) => {
+  const start = process.hrtime.bigint();
+  const origEnd = res.end;
+  res.end = function endWithTiming(...args) {
+    const ms = Number(process.hrtime.bigint() - start) / 1e6;
+    if (!res.headersSent) {
+      res.setHeader('Server-Timing', `api;dur=${ms.toFixed(1)}`);
+    }
+    return origEnd.apply(this, args);
+  };
+  next();
+});
+
 // Global rate limit for API routes
 app.use('/api', apiLimiter);
 

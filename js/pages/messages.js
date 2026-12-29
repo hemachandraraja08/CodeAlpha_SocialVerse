@@ -7,7 +7,11 @@
 
 document.addEventListener('DOMContentLoaded', async () => {
   window.SVUI.initApp('messages');
-  await window.SVApi.ready({ needs: ['users', 'conversations'] });
+  // Avoid duplicate /messages/conversations call: fetch users via ready(), conversations once below in parallel
+  const [_, convResult] = await Promise.allSettled([
+    window.SVApi.ready({ needs: ['users'] }),
+    window.SVApi.refreshConversationsAsync()
+  ]);
   const { esc, toast } = window.SVUI;
   const { icon } = window.SVIcons;
 
@@ -50,11 +54,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  // Always fetch fresh real conversations from Supabase
-  try {
-    await window.SVApi.refreshConversationsAsync();
-  } catch (err) {
-    console.warn('Could not refresh conversations:', err.message);
+  if (convResult.status === 'rejected') {
+    console.warn('Could not refresh conversations:', convResult.reason?.message || convResult.reason);
   }
 
   // Handle ?to=<userId> from any registered user's profile
